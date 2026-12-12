@@ -278,3 +278,23 @@ a.sidebar-nav-item:focus {
 .breadcrumb span a {
   color: #303030;
 }
+
+.breadcrumb span + span::before {
+  content: " / ";
+  color: #777;
+}
+
+.sidebar-nav:not(:has(li)) {
+  display: none;
+}
+
+.sidebar-nav:has(li) + .sidebar-nav:has(li) {
+  border-top: 1px solid rgba(255, 255, 255, .35);
+  padding-top: .75rem;
+}
+
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

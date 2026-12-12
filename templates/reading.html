@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block assets %}
+  <link rel="stylesheet" href="{{ get_url(path='vendor/fonts/fonts.css') }}">
+  <link rel="stylesheet" href="{{ get_url(path='poole.css') }}">
+  <link rel="stylesheet" href="{{ get_url(path='hyde.css') }}">
+  <link rel="stylesheet" href="{{ get_url(path='print.css') }}" media="print">
+  {% if page is defined %}
+    {% set math_text = page.content %}
+  {% else %}
+    {% set math_text = section.content %}
+    {% for post in section.pages %}
+      {% set_global math_text = math_text ~ post.description %}
+    {% endfor %}
+  {% endif %}
+  {% if '$' in math_text or '\\(' in math_text or '\\[' in math_text %}
+    <link rel="stylesheet" href="{{ get_url(path='vendor/katex/0.19.1/katex.min.css') }}">
+    <script defer src="{{ get_url(path='vendor/katex/0.19.1/katex.min.js') }}"></script>
+    <script defer src="{{ get_url(path='vendor/katex/0.19.1/contrib/auto-render.min.js') }}"></script>
+    <script defer src="{{ get_url(path='js/math.js') }}"></script>
+  {% endif %}
+  <script defer src="{{ get_url(path='js/comments.js') }}"></script>
+{% endblock %}
+
+{% block body_class %}{{ config.extra.hyde_theme }} {% if config.extra.hyde_reverse %}layout-reverse{% endif %}{% endblock %}
+
+{% block body %}
+  {% if page is defined %}
+    {% set nav_section = get_section(path=page.ancestors | last) %}
+    {% set item = page %}
+    {% set comment_id = page.slug %}
+  {% else %}
+    {% set nav_section = section %}
+    {% set item = section %}
+    {% set comment_id = section.path %}
+  {% endif %}
+  {% block sidebar %}
+  <aside class="sidebar">
+    <div class="container {% if config.extra.hyde_sticky %}sidebar-sticky{% endif %}">
+      <img src="{{ get_url(path='paintings/tree.jpg') }}" alt="" width="615" height="496" decoding="async">
+      <div class="sidebar-about">
+        {% block sidebar_about %}
+        <h1><a href="{% if english %}{{ get_url(path='@/en/_index.md') }}{% else %}{{ get_url(path='@/_index.md') }}{% endif %}">{% if english %}OC Blog{% else %}{{ config.title }}{% endif %}</a></h1>
+        {% if config.description %}<p class="lead">{% if english %}Whispers in the corner{% else %}{{ config.description }}{% endif %}</p>{% endif %}
+        {% endblock %}
+      </div>
+      <nav>
+        {% for group in [nav_section.relative_path, ...nav_section.ancestors[::-1]] %}
+          {% set parent = get_section(path=group) %}
+          <ul class="sidebar-nav">
+            {% if loop.first %}
+              {% set children = parent.subsections | reverse %}
+            {% else %}
+              {% set children = parent.subsections %}
+            {% endif %}
+            {% for path in children %}
+              {% set child = get_section(path=path) %}
+              {% set child_english = child.path is starting_with(pat="/en/") %}
+              {% if child_english == english %}
+                <li class="sidebar-nav-item"><a href="{{ child.permalink }}">{{ child.title }}</a></li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% endfor %}
+        <ul class="sidebar-nav">
+          {% block sidebar_nav %}
+            {% if english %}
+              <li><a href="{{ get_url(path='@/en/about.md') }}">About</a></li>
+            {% else %}
+              {% for link in config.extra.hyde_links %}
+                <li><a href="{{ get_url(path=link.url, trailing_slash=true) }}">{{ link.name }}</a></li>
+              {% endfor %}
+            {% endif %}
+          {% endblock %}
+        </ul>
+      </nav>
+    </div>
+    <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-0167993545292434" data-ad-slot="2536171643"
+         data-matched-content-ui-type="image_card_stacked" data-matched-content-rows-num="1" data-matched-content-columns-num="1"></ins>
+  </aside>
+  {% endblock %}
+
+  <main class="content container">
+    <nav class="breadcrumb" aria-label="{% if english %}Breadcrumb{% else %}当前位置{% endif %}">
+      {% for ancestor in item.ancestors %}
+        {% set parent = get_section(path=ancestor) %}
+        {% if not english or parent.path is starting_with(pat="/en/") %}
+          <span><a href="{{ parent.permalink }}">{% if parent.title %}{{ parent.title }}{% else %}首页{% endif %}</a></span>
+        {% endif %}
+      {% endfor %}
+    </nav>
+    {% block content %}{% endblock %}
+    <div id="disqus_thread" data-url="{{ item.permalink }}" data-identifier="{{ comment_id }}"></div>
+    <noscript><a href="https://disqus.com/?ref_noscript">{% if english %}Enable JavaScript to view Disqus comments.{% else %}启用 JavaScript 以查看 Disqus 评论。{% endif %}</a></noscript>
+  </main>
+  <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+{% endblock %}

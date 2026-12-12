@@ -1,148 +1,83 @@
-<html>
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta http-equiv="content-type" content="text/html; charset=utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+{% extends "base.html" %}
 
-    <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+{% block title %}{% if english %}{{ section.title }}{% else %}{{ config.title }}{% endif %}{% endblock %}
+{% block assets %}<link rel="stylesheet" href="{{ get_url(path='site.css') }}">{% endblock %}
+{% block body_class %}cover{% endblock %}
 
-    {% if config.generate_feed %}
-    <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ get_url(path=config.feed_filenames[0]) | safe }}">
-    {% endif %}
-
-    <link rel="stylesheet" href="{{ get_url(path='/css/bootstrap.min.css', trailing_slash=false) }}">
-    <script defer src="{{ get_url(path='/js/bootstrap.bundle.min.js', trailing_slash=false) }}"></script>
-    {% block css %}
-    <link rel="stylesheet" href='{{ get_url(path="site.css", trailing_slash=false) }}'>
-    {% endblock css %}
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0167993545292434" crossorigin="anonymous"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6SGQPYJ49V"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-6SGQPYJ49V');
-    </script>
-    {% block extra_head %}
-    {% endblock extra_head %}
-
-</head>
-
-<body class="cover">
-
-{% block content %}
-<div class="container">
-    <div class="row full">
-        <div class="col-3" id="title">
-            <div class="site-title text-center">
-                <a class="link" href="/">一角</a>
-                {% if config.generate_feed %}
-                <table style="display: inline">
-                    <tr><td>
-                <a class="link" href="{{ get_url(path=config.feed_filenames[0]) | safe }}">
-                <svg x="0px" y="0px" viewbox="0 0 485 485" style="enable-background:new 0 0 485 485; width: 16px; height: 16px; margin-top: -40px;">
-                    <g>
-                        <path d="M339.708,400H400c-0.035-86.835-35.341-165.515-92.369-222.578C250.567,120.359,171.953,85.035,85.136,85v60.121
-                            C225.512,145.226,339.603,259.505,339.708,400z" style="fill:#FFFFFF;" />
-                        <path d="M232.451,399.899c0.017,0,0.017,0.101,0.017,0.101h60.397c-0.052-57.304-23.345-109.187-60.996-146.869
-                            c-37.664-37.686-89.534-60.979-146.833-61.014v60.139c39.27,0.035,76.409,15.452,104.195,43.291
-                            C217.02,323.302,232.385,360.489,232.451,399.899z" style="fill:#FFFFFF;" />
-                        <path d="M126.821,399.606c11.567,0,21.958-4.629,29.614-12.219c7.586-7.604,12.237-17.925,12.272-29.426
-                            c-0.035-11.502-4.686-21.844-12.307-29.466c-7.621-7.586-18.012-12.254-29.579-12.254c-11.555,0-21.928,4.668-29.549,12.237
-                            C89.681,336.086,85,346.459,85,357.961c0,11.502,4.681,21.84,12.272,29.426C104.876,394.96,115.266,399.606,126.821,399.606z"
-                            style="fill:#FFFFFF;" />
-                        <path d="M0,0v485h485V0H0z M455,455H30V30h425V455z" style="fill:#FFFFFF;" />
-                    </g>
-                </svg>
-                </a>
-                    </td></tr>
-                    <tr><td>
-                <a class="link" href="{{ get_url(path='en') | safe }}">
-                    <svg x="0px" y="0px" viewbox="0 0 210 210" style="enable-background:new 0 0 210 210; width: 16px; height: 16px; margin-top: -20px;">
-                        <g>
-                            <path transform="translate(27, 25)" d="M66.370733 12C22.436483 3.845707 11.020971 24.01794 3.3434371 52.36981c-8.495222 35.65863-1.435334 77.67692 28.4960459 98.88019 26.77698 18.96871 58.92816 17.76036 81.687587 4.83119 3.51183-1.995 10.3805-7.1166 15.15595-14.30003 5.14135-7.73381 7.85643-17.47422 1.34396-17.06241-11.69851 15.27374-30.137607 24.46859-49.406247 21.99947v-74.2786c-.57163-3.60949.32529-2.32124 1.85641-2.51984 3.42508-.44425 10.02376 5.73464 10.45609 9.98647-1.81347 4.90659-7.51352 9.64442-7.9375 16.5625-.40753 6.64973 2.11503 13.41048 8.5 16 7.810237 3.16756 17.205937-2.73303 17.218747-11.28125.007-4.79804-2.81122-8.22312-6.95435-8.98148-4.021047-.73601-8.773277 1.05612-8.170647 6.60648-.48697 8.04577 11.231527 6.21129 9.127647 7.33157-3.40765 4.98759-9.082527 2.79007-11.476847.18665-3.12495-3.39786-4.15999-8.36081-2.74455-13.11197 4.32477-14.51681 30.554977-26.71314 27.449847-24.77463-10.51895-18.86879-30.719897-15.15989-37.324847-9.66287V22.93043c.0635-.83794 19.3765 12.33269 28.218747 14.91332 11.57823 2.4086 28.795-5.65933 27.72932-21.297545C125.38099 28.15816 104.50745 18.03501 98.249293.131063L29.124363 46.94303c4.28875-22.11933 10.07038-30.733417 18.21512-39.28678C49.515533 5.371023 59.818053.356258 54.370733 0zm21.88718 22.375v39.9375l-7.63718 5.03125V25.06727c1.74245-1.51971 5.37327-4.10721 7.63718-2.69227zm-33.9598 20.91527v81.3289c-10.69306-12.57644-18.61505-61.00101-12.59158-72.92638 1.31973-1.2585 11.82726-8.37564 12.59158-8.40252zm33.9598 27.44013v75.9767c-10.98729-2.5994-22.94037-7.28203-30.74311-16.25053l23.91843-14.55032c3.94979-2.85069 2.73736-5.33314-.8125-4.38402V74.09004l7.63718-3.35964z" style="fill:#FFFFFF;"/>
-                            <path d="M0,0v210h210V0H0z M205,205H5V5h200V205z" style="fill:#FFFFFF;" />
-                        </g>
-                    </svg>
-                </a>
-                    </td></tr>
-                </table>
-                {% endif %}
-            </div>
-        </div>
-        <div class="col-3" id="essay">
-            <div class="category text-end">
-                <a class="link" href="/essay/">个人文字</a>
-            </div>
-            <div class="links text-end">
-                <a class="link" href="/about/">关于</a>
-                <a class="link" href="/essay/thought/">思考</a>
-                <a class="link" href="/essay/pursuit/">追寻</a>
-                <a class="link" href="/essay/notes/">笔记</a>
-                <a class="link" href="/essay/travel/">游历</a>
-            </div>
-        </div>
-        <div class="col-3" id="curiosity">
-            <div class="category text-end">
-                <a class="link" href="/curiosity/">探索求知</a>
-            </div>
-            <div class="links text-end">
-                <a class="link" href="/curiosity/aegeom/">算术表达式几何</a><br>
-                <a class="link" href="/curiosity/invitation/">来自算术表达式几何的邀请</a><br>
-                <a class="link" href="/curiosity/computability/">有效过程与自然律</a><br>
-                <a class="link" href="/curiosity/numbers/">机器能数数吗？</a><br>
-                <a class="link" href="/curiosity/math-beauty/">数学之美</a><br>
-            </div>
-        </div>
-        <div class="col-3" id="theotherway">
-            <div class="category text-end">
-                <a class="link" href="/theotherway/">另类思考</a>
-            </div>
-            <div class="links text-end">
-                <a class="link" href="/theotherway/different/">异星杂谈</a><br>
-                <a class="link" href="/theotherway/digging/">凿空厚壁</a><br>
-            </div>
-        </div>
-    </div>
-    <div class="row full">
-        <div class="col-lg" style="z-index: -1">
-        </div>
-        <div class="col-3" id="gallery">
-            <div class="category text-end">
-                <a class="link" href="/gallery/">影像记</a>
-            </div>
-            <div class="links text-end">
-                <a class="link" href="/gallery/city/">城市</a><br>
-                <a class="link" href="/gallery/museum/">博物馆</a><br>
-                <a class="link" href="/gallery/scenery/">山水风物</a><br>
-            </div>
-        </div>
-    </div>
-    <div class="row full">
-        <div class="col-lg" style="z-index: -1">
-        </div>
-        <div class="col-3" id="humanity-technology">
-            <div class="category text-end">
-                <a class="link" href="/technology/">技术人文</a>
-            </div>
-            <div class="links text-end">
-                <a class="link" href="/technology/wiki/">维基</a><br>
-                <a class="link" href="/technology/spacetime/">变换的技术时空</a><br>
-                <a class="link" href="/technology/curiosity/">AI、好奇心、教育</a><br>
-                <a class="link" href="/technology/bronze/">中国古代青铜器</a><br>
-                <a class="link" href="/technology/ewd667/">论“自然语言编程”的不智</a><br>
-                <a class="link" href="/technology/gpt-game/">从和 GPT 做游戏说起</a><br>
-            </div>
-        </div>
-    </div>
-</div>
-{% for page in section.pages | reverse %}{% endfor %}
-{% endblock content %}
-
-{% block footer %}
-{% endblock footer %}
-</body>
-</html>
+{% block body %}
+  {% if english %}
+    {% set photo = "photo/004.jpg" %}
+    {% set width = 1380 %}
+  {% else %}
+    {% set photo = "photo/001.jpg" %}
+    {% set width = 1920 %}
+  {% endif %}
+  {% set wide = resize_image(path=photo, width=width, op="fit_width", format="webp", quality=83) %}
+  {% set narrow = resize_image(path=photo, width=800, height=1000, op="fill", format="webp", quality=83) %}
+  <picture class="cover-photo">
+    <source media="(max-width: 600px) and (orientation: portrait)" type="image/webp" srcset="{{ narrow.url }}">
+    <source type="image/webp" srcset="{{ wide.url }}">
+    <img src="{{ get_url(path=photo) }}" alt="" fetchpriority="high">
+  </picture>
+  <main class="cover-grid">
+    <header class="cover-panel masthead">
+      <h1><a href="{{ section.permalink }}">{% if english %}OC{% else %}{{ config.title }}{% endif %}</a></h1>
+      <div class="cover-tools">
+        {% if config.generate_feeds %}<a href="{{ get_url(path=config.feed_filenames[0]) }}">RSS</a>{% endif %}
+        {% if english %}
+          <a lang="zh-CN" hreflang="zh-CN" href="{{ get_url(path='@/_index.md') }}">中文</a>
+        {% else %}
+          <a lang="en" hreflang="en" href="{{ get_url(path='@/en/_index.md') }}">English</a>
+        {% endif %}
+      </div>
+    </header>
+    {% block categories %}
+    <section class="cover-panel" id="essay">
+      <h2><a href="{{ get_url(path='@/essay/_index.md') }}">个人文字</a></h2>
+      <ul>
+        <li><a href="{{ get_url(path='@/about.md') }}">关于</a></li>
+        <li><a href="{{ get_url(path='@/essay/thought/_index.md') }}">思考</a></li>
+        <li><a href="{{ get_url(path='@/essay/pursuit/_index.md') }}">追寻</a></li>
+        <li><a href="{{ get_url(path='@/essay/notes/_index.md') }}">笔记</a></li>
+        <li><a href="{{ get_url(path='@/essay/travel/_index.md') }}">游历</a></li>
+      </ul>
+    </section>
+    <section class="cover-panel" id="curiosity">
+      <h2><a href="{{ get_url(path='@/curiosity/_index.md') }}">探索求知</a></h2>
+      <ul>
+        <li><a href="{{ get_url(path='@/curiosity/aegeom/_index.md') }}">算术表达式几何</a></li>
+        <li><a href="{{ get_url(path='@/curiosity/invitation/_index.md') }}">来自算术表达式几何的邀请</a></li>
+        <li><a href="{{ get_url(path='@/curiosity/computability/_index.md') }}">有效过程与自然律</a></li>
+        <li><a href="{{ get_url(path='@/curiosity/numbers/_index.md') }}">机器能数数吗？</a></li>
+        <li><a href="{{ get_url(path='@/curiosity/math-beauty/_index.md') }}">数学之美</a></li>
+      </ul>
+    </section>
+    <section class="cover-panel" id="theotherway">
+      <h2><a href="{{ get_url(path='@/theotherway/_index.md') }}">另类思考</a></h2>
+      <ul>
+        <li><a href="{{ get_url(path='@/theotherway/different/_index.md') }}">异星杂谈</a></li>
+        <li><a href="{{ get_url(path='@/theotherway/digging/_index.md') }}">凿空厚壁</a></li>
+      </ul>
+    </section>
+    <section class="cover-panel" id="gallery">
+      <h2><a href="{{ get_url(path='@/gallery/_index.md') }}">影像记</a></h2>
+      <ul>
+        <li><a href="{{ get_url(path='@/gallery/city/_index.md') }}">城市</a></li>
+        <li><a href="{{ get_url(path='@/gallery/museum/_index.md') }}">博物馆</a></li>
+        <li><a href="{{ get_url(path='@/gallery/scenery/_index.md') }}">山水风物</a></li>
+      </ul>
+    </section>
+    <section class="cover-panel" id="humanity-technology">
+      <h2><a href="{{ get_url(path='@/technology/_index.md') }}">技术人文</a></h2>
+      <ul>
+        <li><a href="{{ get_url(path='@/technology/wiki/_index.md') }}">维基</a></li>
+        <li><a href="{{ get_url(path='@/technology/spacetime/_index.md') }}">变换的技术时空</a></li>
+        <li><a href="{{ get_url(path='@/technology/curiosity/_index.md') }}">AI、好奇心、教育</a></li>
+        <li><a href="{{ get_url(path='@/technology/bronze/_index.md') }}">中国古代青铜器</a></li>
+        <li><a href="{{ get_url(path='@/technology/ewd667/_index.md') }}">论“自然语言编程”的不智</a></li>
+        <li><a href="{{ get_url(path='@/technology/gpt-game/_index.md') }}">从和 GPT 做游戏说起</a></li>
+      </ul>
+    </section>
+    {% endblock %}
+  </main>
+{% endblock %}

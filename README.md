@@ -19,3 +19,4 @@ This is my personal blog, powered by [zola](https://getzola.org/). It contains m
 
 ![封面](cover.png)
 
+Build with Zola 0.23.6 (the version pinned in the Dockerfile) using `zola build`, or preview with `zola serve`. After a build, run `python3 tests/check_media.py` to check that every linked local image and PDF was published.

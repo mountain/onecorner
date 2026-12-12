@@ -17,6 +17,7 @@ feed_limit = 20
 compile_sass = true
 
 [markdown]
+lazy_async_image = true
 # Syntax highlighting remains disabled by omitting [markdown.highlighting].
 
 # When set to "true", emoji aliases translated to their corresponding

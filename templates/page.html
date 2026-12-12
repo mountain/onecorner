@@ -1,154 +1,18 @@
-<!DOCTYPE html>
-<html lang="zh_CN" prefix="og:https://ogp.me/ns#">
-<head>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+{% extends "reading.html" %}
 
-  <!-- Enable OpenGraph-->
-  <meta property="og:title" content="{{ page.title }}" />
-  <meta property="og:type" content="article" />
-  <meta property="og:description" content="{{ page.description | safe }}" />
-  <meta property="og:url" content="{{ page.permalink | safe }}" />
-  <meta property="og:locale" content="zh_CN" />
+{% block title %}{{ page.title }}{% endblock %}
+{% block extra_head %}
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:url" content="{{ page.permalink }}">
+  <meta property="og:locale" content="{% if english %}en_US{% else %}zh_CN{% endif %}">
+{% endblock %}
 
-  <!-- Enable responsiveness on mobile devices-->
-  <!-- viewport-fit=cover is to support iPhone X rounded corners and notch in landscape-->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
-
-  <title>{% block title %}{{ page.title }}{% endblock title %}</title>
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="{{ get_url(path="print.css", trailing_slash=false) }}" media="print">
-  <link rel="stylesheet" href="{{ get_url(path="poole.css", trailing_slash=false) }}">
-  <link rel="stylesheet" href="{{ get_url(path="hyde.css", trailing_slash=false) }}">
-  <link rel="stylesheet" href="{{ get_url(path="vendor/fonts/fonts.css", trailing_slash=false) }}">
-  <link rel="stylesheet" href="{{ get_url(path="vendor/katex/0.18.4/katex.min.css", trailing_slash=false) }}">
-  <script defer src="{{ get_url(path="vendor/katex/0.18.4/katex.min.js", trailing_slash=false) }}"></script>
-  <script defer src="{{ get_url(path="vendor/katex/0.18.4/contrib/auto-render.min.js", trailing_slash=false) }}"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        renderMathInElement(document.body, {
-          // customised options
-          // • auto-render specific keys, e.g.:
-          delimiters: [
-              {left: '$$', right: '$$', display: true},
-              {left: '$', right: '$', display: false},
-              {left: '\\(', right: '\\)', display: false},
-              {left: '\\[', right: '\\]', display: true}
-          ],
-          // • rendering keys, e.g.:
-          throwOnError : true
-        });
-    });
-  </script>
-  {% if config.generate_feed %}
-  <link rel="alternate" type={% if config.feed_filenames[0] == "atom.xml" %}"application/atom+xml"{% else %}"application/rss+xml"{% endif %} title="RSS" href="{{ get_url(path=config.feed_filenames[0]) | safe }}">
-  {% endif %}
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6SGQPYJ49V"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-6SGQPYJ49V');
-  </script>
-  {% block extra_head %}
-  {% endblock extra_head %}
-</head>
-
-<body class="{{ config.extra.hyde_theme }} {% if config.extra.hyde_reverse %}layout-reverse{% endif %}">
-{% block sidebar %}
-<div class="sidebar" id="page-sidebar">
-  <div class="container {% if config.extra.hyde_sticky %}sidebar-sticky{% endif %}">
-
-    <img src="/paintings/tree.jpg">
-
-    <div class="sidebar-about">
-      {% block sidebar_about %}
-      <a href="{{ config.base_url }}"><h1>{{ config.title }}</h1></a>
-      {% if config.description %}
-      <p class="lead">{{config.description}}</p>
-      {% endif %}
-      {% endblock sidebar_about %}
-    </div>
-
-    {% set section = get_section(path=page.ancestors | last) %}
-    <ul class="sidebar-nav">
-      {% for subsection in section.subsections | reverse %}
-      {% if loop.first %} <hr> {% endif %}
-      {% set child = get_section(path=subsection) %}
-      {% if child.path != '/en/'%}
-      <li class="sidebar-nav-item"><a href="{{child.path}}">{{child.title}}</a></li>
-      {% endif %}
-      {% endfor %}
-      {% for ancestor in section.ancestors | reverse %}
-      <hr>
-      {% set parent = get_section(path=ancestor) %}
-      {% for sibling in parent.subsections %}
-      {% set sibling_item = get_section(path=sibling) %}
-      {% if sibling_item.path != '/en/'%}
-      <li class="sidebar-nav-item"><a href="{{sibling_item.path}}">{{sibling_item.title}}</a></li>
-      {% endif %}
-      {% endfor %}
-      {% endfor %}
-      <hr>
-    </ul>
-
-    <ul class="sidebar-nav">
-      {% block sidebar_nav %}
-      {% for link in config.extra.hyde_links %}
-      <li class="sidebar-nav-item"><a href="{{link.url}}">{{link.name}}</a></li>
-      {% endfor %}
-      {% endblock sidebar_nav %}
-    </ul>
-  </div>
-  <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-0167993545292434" data-ad-slot="2536171643"
-       data-matched-content-ui-type="image_card_stacked" data-matched-content-rows-num="1" data-matched-content-columns-num="1"></ins>
-</div>
-{% endblock sidebar %}
-
-<div class="content container" id="page-content">
-
-  <div class="breadcrumb">
-    <span><a href="/">首页</a></span>
-    {% for ancestor in page.ancestors %}
-    {% set parent = get_section(path=ancestor) %}
-    {% if parent.title %}-{% endif %}
-    <span><a href="{{parent.path}}">{{parent.title}}</a></span>
-    {% endfor %}
-  </div>
-
-  {% block content %}
-  <div class="posts">
-    <div class="post">
+{% block content %}
+  <article class="post">
     <h2 class="post-title">{{ page.title }}</h2>
-    <span class="post-date">{{ page.date | date(format="%Y-%m-%d") }}</span>
+    {% if page.date %}<time class="post-date" datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>{% endif %}
     {{ page.content | safe }}
-     </div>
-     <div id="disqus_thread"></div>
-  </div>
-  {% endblock content %}
-
-</div>
-
-<script>
-  (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-
-<script>
-    var disqus_config = function () {
-    this.page.url = "{{ page.permalink | safe }}";
-    this.page.identifier = "{{ page.slug | safe }}";
-    };
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://onecorner.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>请把 JavaScript 激活以便浏览 <a href="https://disqus.com/?ref_noscript">由 Disqus 提供的评论.</a></noscript>
-</body>
-
-</html>
+  </article>
+{% endblock %}

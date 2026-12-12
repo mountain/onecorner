@@ -28,8 +28,8 @@ date = 2023-06-27
 
 <div style="display:block">
     <hr style="width:100%" />
-    <img style="float:left;width:45%" src="/essay/notes/gpt-euler-001-03.png"/>
-    <img style="float:right;width:45%" src="/essay/notes/gpt-euler-seg_001-03.png"/>
+    <img style="float:left;width:45%" alt="欧拉原稿第三页扫描件" loading="lazy" decoding="async" src="/essay/notes/gpt-euler-001-03.png"/>
+    <img style="float:right;width:45%" alt="PaddleOCR 对同一页的分割结果" loading="lazy" decoding="async" src="/essay/notes/gpt-euler-seg_001-03.png"/>
     <hr style="width:100%" />
 </div>
 
